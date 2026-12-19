@@ -1,0 +1,11 @@
+{
+  "framework": "express",
+  "functions": {
+    "src/server.js": {
+      "includeFiles": [
+        "data/service-usage.json",
+        "src/public/**"
+      ]
+    }
+  }
+}
