@@ -1,5 +1,6 @@
 const path = require('node:path');
 const express = require('express');
+const { loadUsage } = require('./data/loadUsage');
 const { createUsageRouter } = require('./routes/usage');
 
 function createApp(dataset) {
@@ -21,4 +22,6 @@ function createApp(dataset) {
   return app;
 }
 
-module.exports = { createApp };
+const app = createApp(loadUsage());
+module.exports = app;
+module.exports.createApp = createApp;

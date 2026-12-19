@@ -1,8 +1,4 @@
-const { loadUsage } = require('./data/loadUsage');
-const { createApp } = require('./app');
-
-const dataset = loadUsage();
-const app = createApp(dataset);
+const app = require('./app');
 const port = Number(process.env.PORT) || 3000;
 
 app.listen(port, () => {
