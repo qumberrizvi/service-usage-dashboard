@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A morning operations dashboard for service usage health, latency, and cost.">
+    <title>Service pulse | Operations dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">OPERATIONS / DAILY PULSE</p>
+          <h1>Service pulse</h1>
+          <p class="lede">A quick read on reliability, performance, and spend.</p>
+        </div>
+        <div class="coverage" id="coverage">Loading coverage…</div>
+      </header>
+
+      <section class="filters-panel" aria-label="Dashboard filters">
+        <div class="field service-field">
+          <label for="service">Service</label>
+          <select id="service">
+            <option value="">All services</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="search">Find a service</label>
+          <input id="search" type="search" placeholder="e.g. search" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="from">From</label>
+          <input id="from" type="date">
+        </div>
+        <div class="field">
+          <label for="to">To</label>
+          <input id="to" type="date">
+        </div>
+        <button class="button secondary" id="reset" type="button">Reset</button>
+      </section>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+
+      <section class="quality-note" id="quality" hidden></section>
+
+      <section class="metric-grid" aria-label="Headline metrics">
+        <article class="metric-card metric-primary">
+          <div class="metric-label">Error rate <span class="metric-dot"></span></div>
+          <strong id="errorRate">—</strong>
+          <span class="metric-caption">of all requests</span>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">Average p95 latency</div>
+          <strong id="latency">—</strong>
+          <span class="metric-caption">available daily values</span>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">Total cost</div>
+          <strong id="cost">—</strong>
+          <span class="metric-caption">accepted cost records</span>
+        </article>
+        <article class="metric-card metric-context">
+          <div class="metric-label">Requests</div>
+          <strong id="requests">—</strong>
+          <span class="metric-caption">traffic in selected range</span>
+        </article>
+      </section>
+
+      <section class="attention" id="attention" aria-label="Needs attention"></section>
+
+      <section class="table-card">
+        <div class="table-heading">
+          <div>
+            <p class="eyebrow">SERVICE BREAKDOWN</p>
+            <h2>Where to look first</h2>
+          </div>
+          <div class="table-meta">
+            <span class="row-hint">Select a row for daily detail</span>
+            <span class="table-count" id="tableCount">—</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="none"><button class="sort-button" data-sort="service" type="button">Service</button></th>
+                <th scope="col" aria-sort="none"><button class="sort-button" data-sort="requests" type="button">Requests</button></th>
+                <th scope="col" aria-sort="none"><button class="sort-button" data-sort="errorRate" type="button">Error rate</button></th>
+                <th scope="col" aria-sort="none"><button class="sort-button" data-sort="averageP95Ms" type="button">Avg p95</button></th>
+                <th scope="col" aria-sort="none"><button class="sort-button" data-sort="costUsd" type="button">Cost</button></th>
+                <th scope="col" aria-sort="none"><button class="sort-button" data-sort="days" type="button">Days</button></th>
+              </tr>
+            </thead>
+            <tbody id="services"></tbody>
+          </table>
+          <div class="empty" id="empty" hidden>
+            <strong>No matching services</strong>
+            <span>Try clearing a filter or widening the date range.</span>
+          </div>
+        </div>
+      </section>
+      <footer>Data is normalized on ingest. Latency is an average of available daily p95 values.</footer>
+    </main>
+    <dialog id="detailDialog" class="detail-dialog" aria-labelledby="detailTitle">
+      <div class="detail-header">
+        <div>
+          <p class="eyebrow">SERVICE DETAIL</p>
+          <h2 id="detailTitle">Service</h2>
+          <p class="detail-subtitle" id="detailSubtitle"></p>
+        </div>
+        <button class="close-button" id="closeDetail" type="button" aria-label="Close service details">×</button>
+      </div>
+      <div class="detail-metrics" id="detailMetrics"></div>
+      <div class="detail-section">
+        <div class="detail-section-heading">
+          <h3>Daily activity</h3>
+          <span id="detailCount"></span>
+        </div>
+        <div class="detail-table-wrap">
+          <table class="detail-table">
+            <thead>
+              <tr><th>Date</th><th>Requests</th><th>Error rate</th><th>p95</th><th>Cost</th></tr>
+            </thead>
+            <tbody id="detailRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </dialog>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
